@@ -1,8 +1,8 @@
 <?php
-$host = 'localhost';
-$dbname = 'ecommerce';
-$user = 'root';
-$password = '';
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'ecommerce';
+$user = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
 
 try {
     $conn = new PDO("mysql:host=$host;dbname=$dbname", $user, $password);
